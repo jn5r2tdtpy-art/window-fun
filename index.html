@@ -174,6 +174,10 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
 .snd:active{box-shadow:0 1px 0 rgba(0,0,0,.25)}
 .snd svg{width:58px;height:58px;background:#fff;border-radius:50%;padding:6px}
 .snd.play{animation:wig .35s}
+.snd{position:relative}
+.snd .badge{position:absolute;top:8px;right:8px;background:#fff;color:#1d2433;text-shadow:none;font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px}
+.sounds.editing .snd{outline:3px dashed #fff;outline-offset:-8px}
+.snd .reset{position:absolute;top:6px;left:6px;min-height:30px;padding:2px 10px;font-size:13px;background:#fff;color:#1d2433;text-shadow:none;box-shadow:none;border-radius:10px}
 @keyframes wig{25%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(4deg) scale(1.05)}}
 @media(max-width:700px){.dresswrap{grid-template-columns:1fr}.dzpic svg{max-height:42vh}}
 /* modal */
@@ -303,9 +307,11 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
 </section>
 
 <section class="screen" id="sounds">
-  <div class="bar"><h2>Sound Board</h2></div>
+  <div class="bar"><h2>Sound Board</h2><button class="ghost" id="sbEdit" aria-pressed="false">Use your own sounds</button></div>
+  <p class="hint" id="sbHelp" hidden>Tap any button to pick a sound file for it, like a voice memo of Ella saying "Hi Dad!". Tap "Done" when you're finished. Your sounds stay on this device.</p>
   <div class="sounds" id="sbGrid"></div>
-  <p class="hint">Tap a button to play a sound. Turn your volume up! The talking buttons use your device's voice.</p>
+  <input type="file" id="sbFile" accept="audio/*" hidden>
+  <p class="hint">Tap a button to play a sound. Turn your volume up! Buttons marked "Your sound" play your own recording.</p>
 </section>
 </main>
 
@@ -972,30 +978,82 @@ function route(){
 /* ---------- 14. Sound Board ---------- */
 {
   const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
-  function tone(type,f0,f1,dur,vol=.15,delay=0){try{const a=A(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
-  function noise(dur,freq,vol=.3,delay=0){try{const a=A(),t=a.currentTime+delay,n=a.createBufferSource(),buf=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f);f.connect(g);g.connect(a.destination);n.start(t)}catch(e){}}
+  const env=(g,t,a,peak,rel)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+rel)};
+  function noiseSrc(a,dur){const n=a.createBufferSource(),b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;n.buffer=b;return n}
+  function lfo(a,t,rate,depth,param,dur){const l=a.createOscillator(),g=a.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(param);l.start(t);l.stop(t+dur);return g}
+  const SND={
+    squeak(){const a=A(),T=a.currentTime;[0,.16,.34].forEach((d,k)=>{const t=T+d,len=k===2?.22:.12,o=a.createOscillator(),o2=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o2.type='sine';
+      for(const x of[o,o2]){x.frequency.setValueAtTime(1250,t);x.frequency.linearRampToValueAtTime(2300,t+len*.45);x.frequency.linearRampToValueAtTime(1650,t+len);lfo(a,t,38,140,x.frequency,len)}
+      f.type='bandpass';f.frequency.value=2000;f.Q.value=3;o.connect(f);f.connect(g);o2.connect(g);g.connect(a.destination);env(g,t,.01,.16,len);o.start(t);o2.start(t);o.stop(t+len+.05);o2.stop(t+len+.05)})},
+    coo(){const a=A(),T=a.currentTime;[[0,.28,360,420],[.34,.5,430,350],[.95,.34,370,320]].forEach(([d,len,f0,f1])=>{const t=T+d,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+len);lfo(a,t,11,14,o.frequency,len);
+      f.type='lowpass';f.frequency.value=900;o.connect(f);f.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o.stop(t+len+.05)})},
+    siren(){const a=A(),t=a.currentTime,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=2200;f.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.15);g.gain.setValueAtTime(.08,t+2.9);g.gain.exponentialRampToValueAtTime(.0001,t+3.3);
+      for(const [type,det] of[['sawtooth',0],['square',6]]){const o=a.createOscillator();o.type=type;o.detune.value=det;o.frequency.setValueAtTime(620,t);for(let c=0;c<2;c++){o.frequency.linearRampToValueAtTime(1350,t+c*1.6+.8);o.frequency.linearRampToValueAtTime(620,t+c*1.6+1.6)}o.connect(f);o.start(t);o.stop(t+3.4)}},
+    horn(){const a=A(),T=a.currentTime;[[0,.35],[.48,.75]].forEach(([d,len])=>{const t=T+d,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=1400;f.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.setValueAtTime(.12,t+len-.06);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+      for(const fr of[220,277,330]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start(t);o.stop(t+len+.05)}})},
+    splash(){const a=A(),t=a.currentTime,n=noiseSrc(a,1.3),f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.setValueAtTime(6000,t);f.frequency.exponentialRampToValueAtTime(350,t+.9);n.connect(f);f.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);n.start(t);
+      for(let k=0;k<9;k++){const d=t+.08+Math.random()*.8,o=a.createOscillator(),og=a.createGain(),fr=1200+Math.random()*1800;o.frequency.setValueAtTime(fr,d);o.frequency.exponentialRampToValueAtTime(fr*1.6,d+.04);o.connect(og);og.connect(a.destination);env(og,d,.003,.07,.05);o.start(d);o.stop(d+.07)}},
+    pop(){const a=A(),T=a.currentTime;[0,.2,.33].forEach(d=>{const t=T+d,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(180,t+.05);o.connect(g);g.connect(a.destination);env(g,t,.002,.35,.06);o.start(t);o.stop(t+.08);
+      const n=noiseSrc(a,.03),f=a.createBiquadFilter(),ng=a.createGain();f.type='highpass';f.frequency.value=3000;n.connect(f);f.connect(ng);ng.connect(a.destination);env(ng,t,.001,.25,.02);n.start(t)})},
+    ding(){const a=A(),t=a.currentTime;[[1,.26,2.4],[2.76,.12,1.3],[5.4,.06,.7],[8.9,.03,.35]].forEach(([m,v,dec])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880*m;o.connect(g);g.connect(a.destination);env(g,t,.004,v,dec);o.start(t);o.stop(t+dec+.1)})},
+    tada(){const a=A(),T=a.currentTime;[[0,.16,[392,494,587]],[.2,1.2,[523,659,784,1047]]].forEach(([d,len,notes])=>{const t=T+d,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2600,t+.08);f.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.03);g.gain.setValueAtTime(.09,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+      for(const fr of notes){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;lfo(a,t,5.5,fr*.006,o.frequency,len);o.connect(f);o.start(t);o.stop(t+len+.05)}})},
+    drum(){const a=A(),T=a.currentTime;let t=T;for(let k=0;k<30;k++){const n=noiseSrc(a,.07),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=1400;n.connect(f);f.connect(g);g.connect(a.destination);env(g,t,.002,.12+k*.006,.06);n.start(t);t+=Math.max(.035,.09-k*.002)}
+      const c=t+.05,n=noiseSrc(a,1.8),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=5000;n.connect(f);f.connect(g);g.connect(a.destination);env(g,c,.005,.4,1.6);n.start(c);
+      const k=a.createOscillator(),kg=a.createGain();k.frequency.setValueAtTime(130,c);k.frequency.exponentialRampToValueAtTime(45,c+.3);k.connect(kg);kg.connect(a.destination);env(kg,c,.005,.7,.35);k.start(c);k.stop(c+.4)},
+    boing(){const a=A(),t=a.currentTime,o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();o.type='triangle';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(420,t+.08);o.frequency.exponentialRampToValueAtTime(300,t+.9);
+      l.frequency.setValueAtTime(18,t);l.frequency.linearRampToValueAtTime(9,t+.9);lg.gain.setValueAtTime(160,t);lg.gain.exponentialRampToValueAtTime(2,t+.9);l.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(a.destination);env(g,t,.01,.3,.9);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)},
+  };
   const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.pitch=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Talking is not available on this device')}};
   const I=(vb,inner)=>`<svg viewBox="${vb}" class="art">${inner}</svg>`;
+  const MIC=I('0 0 60 60','<rect x="22" y="8" width="16" height="28" rx="8" fill="#e0606f"/><path d="M15 28q0 15 15 15t15-15M30 43v9M21 52h18" fill="none" stroke-width="3"/>');
   const S=[
-    {t:'Squeegee squeak',c:'#1f9fd8',i:I('0 0 60 60','<path d="M42 56L30 20" stroke-width="4" fill="none"/><rect x="12" y="12" width="36" height="9" rx="3" fill="#ffd23f" transform="rotate(-18 30 16)"/>'),f:()=>{tone('sine',1700,2600,.18,.12);tone('sine',2400,1500,.22,.12,.18)}},
-    {t:'Pigeon coo',c:'#7d8798',i:`<svg viewBox="-4 -10 68 70">${pigeon}</svg>`,f:()=>{tone('triangle',330,280,.35,.22);tone('triangle',300,250,.5,.22,.4)}},
-    {t:'Fire truck siren',c:'#d8343f',i:I('0 0 60 60','<rect x="8" y="30" width="44" height="18" rx="4" fill="#d8343f"/><path d="M20 30q0-14 10-14t10 14z" fill="#4fc3ff"/><circle cx="18" cy="50" r="5" fill="#333"/><circle cx="42" cy="50" r="5" fill="#333"/>'),f:()=>{for(let k=0;k<6;k++)tone('sawtooth',k%2?960:720,k%2?720:960,.4,.05,k*.4)}},
-    {t:'Truck horn',c:'#e2702a',i:I('0 0 60 60','<path d="M10 24h16l18-10v32L26 36H10z" fill="#ff8a3d"/><path d="M50 22q6 8 0 16" fill="none" stroke-width="3"/>'),f:()=>{tone('sawtooth',220,0,.7,.07);tone('sawtooth',277,0,.7,.07)}},
-    {t:'Splash!',c:'#2b8fd6',i:I('0 0 60 60','<path d="M30 8q14 18 14 26a14 14 0 0 1-28 0q0-8 14-26z" fill="#3aa8f0"/>'),f:()=>{noise(.7,900,.5);noise(.3,2500,.25,.05)}},
-    {t:'Bubble pop',c:'#e2679a',i:I('0 0 60 60','<circle cx="24" cy="34" r="14" fill="#e6f6ff"/><circle cx="44" cy="20" r="9" fill="#e6f6ff"/>'),f:()=>{tone('sine',900,120,.09,.25);tone('sine',1200,160,.08,.2,.15)}},
-    {t:'Ding!',c:'#c99a00',i:I('0 0 60 60','<path d="M30 10q14 0 14 18v10l6 6H10l6-6V28q0-18 14-18z" fill="#ffd23f"/><circle cx="30" cy="50" r="4" fill="#ffd23f"/>'),f:()=>{tone('sine',1320,0,1.2,.18);tone('sine',2640,0,.8,.06)}},
-    {t:'Ta-da!',c:'#3f9e4a',i:I('0 0 60 60','<path d="M30 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L7 23l16-2z" fill="#ffd23f"/>'),f:tada},
-    {t:'Drum roll',c:'#7a4cc4',i:I('0 0 60 60','<ellipse cx="30" cy="24" rx="20" ry="7" fill="#fff"/><path d="M10 24v18q20 12 40 0V24q-20 12-40 0z" fill="#8e5bd6"/><path d="M14 6l12 16M46 6L34 22" stroke-width="3" fill="none"/>'),f:()=>{for(let k=0;k<18;k++)noise(.06,300,.35,k*.06);noise(.45,180,.6,1.1)}},
-    {t:'Boing!',c:'#d84f8e',i:I('0 0 60 60','<path d="M18 50h24M20 44l20-6-20-6 20-6-20-6 20-6" fill="none" stroke-width="3"/><circle cx="30" cy="8" r="5" fill="#ff6fae"/>'),f:()=>{tone('sine',150,600,.25,.2);tone('sine',600,200,.3,.15,.25)}},
-    {t:'Ella says "Hi Dad!"',c:'#3d8fd6',i:head('Ella'),f:()=>say('Hi Dad!')},
-    {t:'Spencer says "Hi Ella!"',c:'#c94f5f',i:head('Spencer'),f:()=>say('Hi Ella!')},
-    {t:'"Squeaky clean!"',c:'#1f9fd8',i:I('0 0 60 60','<path d="M30 6l4 18 18 6-18 6-4 18-4-18-18-6 18-6z" fill="#ffd23f"/>'),f:()=>say('Squeaky clean!')},
-    {t:'"MTB Services!"',c:'#262b38',i:I('0 0 60 60','<text x="30" y="37" text-anchor="middle" font-size="18" font-weight="700" font-family="Fredoka,sans-serif" fill="#28b6f0">MTB</text>'),f:()=>say('M T B Services!')},
+    {id:'squeak',t:'Squeegee squeak',c:'#1f9fd8',i:I('0 0 60 60','<path d="M42 56L30 20" stroke-width="4" fill="none"/><rect x="12" y="12" width="36" height="9" rx="3" fill="#ffd23f" transform="rotate(-18 30 16)"/>'),f:SND.squeak},
+    {id:'coo',t:'Pigeon coo',c:'#7d8798',i:`<svg viewBox="-4 -10 68 70">${pigeon}</svg>`,f:SND.coo},
+    {id:'siren',t:'Fire truck siren',c:'#d8343f',i:I('0 0 60 60','<path d="M18 44V30q0-14 12-14t12 14v14z" fill="#ff3b3b"/><rect x="12" y="44" width="36" height="8" rx="2" fill="#9aa6b4"/><path d="M8 18l6 4M52 18l-6 4M30 4v6" fill="none" stroke-width="3"/>'),f:SND.siren},
+    {id:'horn',t:'Truck horn',c:'#e2702a',i:I('0 0 60 60','<rect x="4" y="26" width="36" height="18" rx="3" fill="#ff8a3d"/><path d="M40 30h10l6 8v6H40z" fill="#ff8a3d"/><rect x="43" y="32" width="6" height="5" fill="#bfe6fb"/><circle cx="14" cy="46" r="5" fill="#333"/><circle cx="46" cy="46" r="5" fill="#333"/><path d="M30 20q4-6 0-12M36 22q6-9 0-18" fill="none" stroke-width="2.5"/>'),f:SND.horn},
+    {id:'splash',t:'Splash!',c:'#2b8fd6',i:I('0 0 60 60','<path d="M30 8q14 18 14 26a14 14 0 0 1-28 0q0-8 14-26z" fill="#3aa8f0"/>'),f:SND.splash},
+    {id:'pop',t:'Bubble pop',c:'#e2679a',i:I('0 0 60 60','<circle cx="24" cy="34" r="14" fill="#e6f6ff"/><circle cx="44" cy="20" r="9" fill="#e6f6ff"/>'),f:SND.pop},
+    {id:'ding',t:'Bell ding',c:'#c99a00',i:I('0 0 60 60','<path d="M30 10q14 0 14 18v10l6 6H10l6-6V28q0-18 14-18z" fill="#ffd23f"/><circle cx="30" cy="50" r="4" fill="#ffd23f"/>'),f:SND.ding},
+    {id:'tada',t:'Ta-da!',c:'#3f9e4a',i:I('0 0 60 60','<path d="M30 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L7 23l16-2z" fill="#ffd23f"/>'),f:SND.tada},
+    {id:'drum',t:'Drum roll',c:'#7a4cc4',i:I('0 0 60 60','<ellipse cx="30" cy="24" rx="20" ry="7" fill="#fff"/><path d="M10 24v18q20 12 40 0V24q-20 12-40 0z" fill="#8e5bd6"/><path d="M14 6l12 16M46 6L34 22" stroke-width="3" fill="none"/>'),f:SND.drum},
+    {id:'boing',t:'Boing!',c:'#d84f8e',i:I('0 0 60 60','<path d="M18 50h24M20 44l20-6-20-6 20-6-20-6 20-6" fill="none" stroke-width="3"/><circle cx="30" cy="8" r="5" fill="#ff6fae"/>'),f:SND.boing},
+    {id:'hidad',t:'Ella says "Hi Dad!"',c:'#3d8fd6',i:head('Ella'),f:()=>say('Hi Dad!')},
+    {id:'hiella',t:'Spencer says "Hi Ella!"',c:'#c94f5f',i:head('Spencer'),f:()=>say('Hi Ella!')},
+    {id:'clean',t:'"Squeaky clean!"',c:'#1f9fd8',i:I('0 0 60 60','<path d="M30 6l4 18 18 6-18 6-4 18-4-18-18-6 18-6z" fill="#ffd23f"/>'),f:()=>say('Squeaky clean!')},
+    {id:'mtb',t:'"MTB Services!"',c:'#262b38',i:I('0 0 60 60','<text x="30" y="37" text-anchor="middle" font-size="18" font-weight="700" font-family="Fredoka,sans-serif" fill="#28b6f0">MTB</text>'),f:()=>say('M T B Services!')},
+    {id:'my1',t:'Your sound 1',c:'#5a6680',i:MIC,f:null},
+    {id:'my2',t:'Your sound 2',c:'#5a6680',i:MIC,f:null},
   ];
-  const grid=$('#sbGrid');
-  grid.innerHTML=S.map((s,i)=>`<button class="snd" data-i="${i}" style="background:${s.c}">${s.i}<span>${s.t}</span></button>`).join('');
-  grid.onclick=e=>{const b=e.target.closest('.snd');if(!b)return;S[+b.dataset.i].f();b.classList.remove('play');void b.offsetWidth;b.classList.add('play')};
-  games.sounds={start(){}};
+  /* your own recordings, kept in this browser */
+  const DB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('wf-sounds',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+    const tx=(m,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('s',m),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+    return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
+  const urls={};let editing=false,target=null,audio=null;
+  const grid=$('#sbGrid'),file=$('#sbFile');
+  function render(){
+    grid.classList.toggle('editing',editing);
+    grid.innerHTML=S.map((s,i)=>`<button class="snd" data-i="${i}" style="background:${s.c}">${urls[s.id]?'<span class="badge">Your sound</span>':''}${s.i}<span>${s.t}</span>${editing&&urls[s.id]?`<span class="reset" data-reset="${s.id}" role="button">Undo</span>`:''}</button>`).join('');
+    $('#sbEdit').textContent=editing?'Done':'Use your own sounds';$('#sbEdit').setAttribute('aria-pressed',editing);$('#sbHelp').hidden=!editing;
+  }
+  function play(s){
+    if(urls[s.id]){try{audio&&audio.pause();audio=new Audio(urls[s.id]);audio.play().catch(()=>toast('That sound file would not play'))}catch(e){toast('That sound file would not play')}return}
+    if(s.f)s.f();else toast('Tap "Use your own sounds" to add a sound here');
+  }
+  grid.onclick=e=>{
+    const r=e.target.closest('[data-reset]');
+    if(r){e.stopPropagation();const id=r.dataset.reset;URL.revokeObjectURL(urls[id]);delete urls[id];DB.del(id).catch(()=>{});render();return}
+    const b=e.target.closest('.snd');if(!b)return;const s=S[+b.dataset.i];
+    if(editing){target=s;file.value='';file.click();return}
+    play(s);b.classList.remove('play');void b.offsetWidth;b.classList.add('play');
+  };
+  file.onchange=()=>{const f=file.files[0];if(!f||!target)return;if(f.size>15e6){toast('That file is too big. Try a shorter recording.');return}
+    const id=target.id;if(urls[id])URL.revokeObjectURL(urls[id]);urls[id]=URL.createObjectURL(f);render();play(target);DB.set(id,f).catch(()=>toast('Saved for now, but this device would not keep it'))};
+  $('#sbEdit').onclick=()=>{editing=!editing;render()};
+  let loaded=false;
+  async function load(){if(loaded)return;loaded=true;try{const ks=await DB.keys();for(const k of ks){const b=await DB.get(k);if(b)urls[k]=URL.createObjectURL(b)}}catch(e){}render()}
+  render();
+  games.sounds={start(){editing=false;render();load()},stop(){editing=false;audio&&audio.pause()}};
 }
 
 addEventListener('hashchange',route);
