@@ -248,7 +248,7 @@ const tada=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,'tria
 
 /* ---------- characters ---------- */
 function spencer(o={}){
-  const c={skin:'#f2c4a0',hair:'#8a6a4d',beard:'#86705a',cap:'#262b38',logo:'#28b6f0',shirt:'#e0606f',shorts:'#2459c9',shoes:'#3b3b44',smiley:'#ffd23f',hasSmiley:true,beardOn:true,curls:true,mustache:false,squeegee:false,...o};
+  const c={skin:'#f2c4a0',hair:'#8a6a4d',beard:'#7e6a56',cap:'#262b38',logo:'#28b6f0',shirt:'#e0606f',shorts:'#2459c9',shoes:'#3b3b44',smiley:'#ffd23f',hasSmiley:true,beardOn:true,curls:true,mustache:false,squeegee:false,...o};
   if(o.line)for(const k of['skin','hair','beard','cap','logo','shirt','shorts','shoes','smiley'])c[k]=o.fills?.['s-'+k]||'#fff';
   const P=(k,inner)=>`<g class="p" data-p="s-${k}" fill="${c[k]}">${inner}</g>`;
   return `<g class="ch">
@@ -260,11 +260,11 @@ function spencer(o={}){
   ${P('skin','<rect x="43" y="64" width="14" height="16"/>')}
   ${c.curls?P('hair','<circle cx="29" cy="50" r="9"/><circle cx="71" cy="50" r="9"/><circle cx="31" cy="63" r="7"/><circle cx="69" cy="63" r="7"/>'):''}
   ${P('skin','<circle cx="50" cy="50" r="20"/>')}
-  ${c.beardOn?P('beard','<path d="M31 52q1 27 19 29q18-2 19-29q-5 11-19 11t-19-11z"/>'):''}
+  ${c.beardOn?P('beard','<path d="M30 50q0 31 20 33q20-2 20-33q-3 9-8 12q-12-4-24 0q-5-3-8-12z"/><path d="M36 62q6-7 14-5q8-2 14 5q-2 4-7 3.5q-4-1.5-7-0.5q-3-1-7 .5q-5 .5-7-3.5z"/>')+(o.line?'':'<path class="nf" d="M40 71l1.5 4M45 75l.5 4.5M50 76.5v4.5M55 75l-.5 4.5M60 71l-1.5 4M43 60l3 1M57 60l-3 1" stroke="#ddd6cc" stroke-width="1.1" stroke-linecap="round" fill="none"/>'):''}
   ${c.mustache?'<path d="M40 61q5-5 10-1q5-4 10 1q-5 5-10 1q-5 4-10-1z" fill="#2b2320"/>':''}
   <circle class="nf" cx="43" cy="48" r="2.4" fill="#2a2230"/><circle class="nf" cx="57" cy="48" r="2.4" fill="#2a2230"/>
   <path d="M39 43q4-3 8-1M53 42q4-2 8 1" fill="none"/><path d="M50 49q-3 6 1 7" fill="none"/>
-  <path d="M44 65q6 5 12 0" fill="${c.beardOn?'#5a3a3a':'none'}"/>
+  <path d="M45 66.5q5 4 10 0" fill="${c.beardOn?'#5a3a3a':'none'}"/>
   ${P('cap','<path d="M29 40q1-23 21-23t21 23z"/><path d="M24 41q26-9 52 0q-26 7-52 0z"/>')}
   <text class="p" data-p="s-logo" x="50" y="34" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Fredoka,sans-serif" fill="${c.logo}">${c.capText||'MTB'}</text>
   ${c.squeegee?'<path d="M96 50l-6-22" stroke-width="3" fill="none"/><rect x="80" y="20" width="22" height="7" rx="2" fill="#ffd23f" transform="rotate(-14 91 24)"/>':''}
