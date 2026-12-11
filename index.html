@@ -273,17 +273,17 @@ function spencer(o={}){
 const firefighter=(o={})=>spencer({beardOn:false,curls:false,hasSmiley:false,hair:'#4a3426',cap:'#d8343f',logo:'#ffd23f',capText:'FIRE',shirt:'#e2b13c',shorts:'#3b3b44',skin:'#e8b48f',...o});
 const carlos=(o={})=>spencer({beardOn:false,curls:false,mustache:true,hair:'#222',shirt:'#eef1f6',hasSmiley:false,skin:'#d9a27a',shorts:'#3d4a63',...o});
 function ella(o={}){
-  const c={skin:'#f6d7c3',hair:'#b08a5e',shirt:'#3d8fd6',pattern:'#c4e6ff',shoes:'#ff8bb0',...o};
+  const c={skin:'#f6d7c3',hair:'#a9744f',shirt:'#3d8fd6',pattern:'#f3dce8',shoes:'#ff8bb0',...o};
   if(o.line)for(const k of['skin','hair','shirt','pattern','shoes'])c[k]=o.fills?.['e-'+k]||'#fff';
   const P=(k,inner)=>`<g class="p" data-p="e-${k}" fill="${c[k]}">${inner}</g>`;
   return `<g class="ch">
-  ${P('hair','<path d="M19 42q0-27 21-27t21 27q3 10 0 19q3 9-1 17q-4 6-9 3H29q-5 3-9-3q-4-8-1-17q-3-9 0-19z"/>')}
+  ${P('hair','<path d="M19 40q0-26 21-26t21 26q4 6 1 12q4 6-1 11q-4 4-9 2H28q-5 2-9-2q-5-5-1-11q-3-6 1-12z"/>')}
   ${P('skin','<rect x="29" y="116" width="9" height="30"/><rect x="42" y="116" width="9" height="30"/><rect x="16" y="66" width="10" height="42" rx="5"/><rect x="55" y="34" width="10" height="38" rx="5" transform="rotate(22 60 71)"/><rect x="35" y="53" width="10" height="13"/>')}
   ${P('shoes','<path d="M25 144h14v8H21q0-6 4-8z"/><path d="M41 144h14q4 2 4 8H41z"/>')}
   ${P('shirt','<path d="M27 65q13-5 26 0l2 24l7 34H18l7-34z"/>')}
   ${P('pattern','<path d="M31 82q4-4 8 0q-4 3-8 0z"/><path d="M43 95q4-4 8 0q-4 3-8 0z"/><path d="M28 108q4-4 8 0q-4 3-8 0z"/><path d="M44 74q3-3 6 0q-3 2-6 0z"/><path d="M41 114q4-4 8 0q-4 3-8 0z"/>')}
   ${P('skin','<circle cx="40" cy="40" r="16"/>')}
-  ${P('hair','<path d="M23 38q2-19 18-19q15 0 16 17q-5-7-13-7q-11 0-21 9z"/><path d="M25 36q-6 12-2 24q2 7-2 14q8-3 8-13q0-13 1-21z"/><path d="M55 36q6 12 2 24q-2 7 2 14q-8-3-8-13q0-13-1-21z"/>')}
+  ${P('hair','<path d="M24 37q-1-18 15-21q-4 4-6 8q-6 4-9 13z"/><path d="M56 37q1-18-15-21q4 4 6 8q6 4 9 13z"/><path d="M25 34q-7 9-4 19q2 6-2 11q8-1 8-10q0-11 0-18z"/><path d="M55 34q7 9 4 19q-2 6 2 11q-8-1-8-10q0-11 0-18z"/>')}${o.line?'':'<path class="nf" d="M40 14.5v4M20 56q-1 5 1 9M60 56q1 5-1 9M22 47q-2 4 0 8M58 47q2 4 0 8" stroke="#e2bf92" stroke-width="1.6" stroke-linecap="round" fill="none"/>'}
   <circle class="nf" cx="34" cy="41" r="2.2" fill="#2a2230"/><circle class="nf" cx="46" cy="41" r="2.2" fill="#2a2230"/>
   <path d="M31 36.5q3-2 6-.5M43 36q3-1.5 6 .5" fill="none" stroke-width="1.1"/>
   <circle class="nf" cx="30.5" cy="46.5" r="2.6" fill="#ff8fa8" opacity=".5"/><circle class="nf" cx="49.5" cy="46.5" r="2.6" fill="#ff8fa8" opacity=".5"/>
@@ -306,7 +306,7 @@ function scene(v=new Set()){
   ${v.has('bird')?'':`<svg x="284" y="30" width="36" height="32" viewBox="0 0 60 50">${pigeon}</svg>`}
   <rect class="nf" y="262" width="400" height="58" fill="#c3c9d1"/><rect class="nf" y="262" width="400" height="7" fill="#6cc46a"/>
   <g transform="translate(70 108)">${spencer({logo:v.has('logo')?'#ffd23f':'#28b6f0',hasSmiley:!v.has('smiley'),shoes:v.has('shoes')?'#d8343f':'#3b3b44'})}</g>
-  <g transform="translate(205 162)">${ella({hair:v.has('ehair')?'#4a2e1c':'#b08a5e',shirt:v.has('eshirt')?'#ffd23f':'#3d8fd6'})}</g>
+  <g transform="translate(205 162)">${ella({hair:v.has('ehair')?'#4a2e1c':'#a9744f',shirt:v.has('eshirt')?'#ffd23f':'#3d8fd6'})}</g>
   <g class="art"><path d="M314 276h34l-4 36h-26z" fill="${v.has('bucket')?'#ff8a3d':'#28b6f0'}"/><path d="M316 278q15-22 30 0" fill="none"/>
   ${v.has('squeegee')?'':'<path d="M372 312l-14-74" stroke-width="3" fill="none"/><rect x="344" y="232" width="28" height="8" rx="2" fill="#ffd23f" transform="rotate(-10 358 236)"/>'}</g>`;
 }
