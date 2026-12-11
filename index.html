@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Window Fun</title>
-<meta name="claude:search" content="A family game app with five window-washing mini games starring a cartoon dad and his daughter: wipe grimy windows clean, solve mazes, spot the differences, color a picture, and tap dirty skyscraper windows before time runs out, with the odd firefighter dropping by to help. Bright sky-blue cartoon style with big buttons for phones and tablets. Like a kids' activity book turned into a casual touch game.">
+<meta name="claude:search" content="A family game app with eight window-washing mini games starring a cartoon dad and his daughter: wipe grimy windows clean, solve mazes, spot the differences, color a picture, tap dirty skyscraper windows, raise a fire truck ladder to rescue a stuck window washer, pop soap bubbles and match memory cards. Bright sky-blue cartoon style with big buttons for phones and tablets. Like a kids' activity book turned into a casual touch game.">
 <meta name="theme-color" content="#1fb2ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -104,6 +104,33 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
 @keyframes wobble{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 .float{position:absolute;font-weight:700;font-size:22px;pointer-events:none;animation:up .8s ease-out forwards;z-index:3;text-shadow:0 2px 0 #fff}
 @keyframes up{to{transform:translateY(-40px);opacity:0}}
+/* ladder */
+.lad{width:min(100%,440px,58vh);margin:0 auto;display:block;border-radius:22px;box-shadow:0 10px 30px rgba(10,40,80,.18);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#lHold{display:block;margin:14px auto 0;font-size:20px;min-height:62px;padding:10px 30px;background:#d8343f;box-shadow:0 5px 0 #8f1d26;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#lHold:active{box-shadow:0 1px 0 #8f1d26}
+.hearts{display:flex;gap:4px}.hearts svg{width:28px;height:28px}
+/* bubbles */
+.tank{position:relative;width:min(100%,560px);height:min(66vh,560px);margin:0 auto;border-radius:22px;overflow:hidden;background:linear-gradient(#bfe9ff,#effaff);box-shadow:0 10px 30px rgba(10,40,80,.18);user-select:none;-webkit-user-select:none}
+.tank .washer{position:absolute;left:10px;bottom:0;width:86px;pointer-events:none}
+.tank .washer svg{width:100%;height:auto;display:block}
+.bub{position:absolute;left:0;top:0;padding:0;min-height:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 28%,#fff 0 10%,rgba(255,255,255,.4) 12% 35%,rgba(140,210,255,.28) 65%,rgba(255,150,225,.4));border:2px solid rgba(255,255,255,.95);box-shadow:inset 0 0 12px rgba(80,160,255,.45);touch-action:manipulation}
+.bub:active{transform:none;box-shadow:inset 0 0 12px rgba(80,160,255,.45)}
+.bub.gold{background:radial-gradient(circle at 30% 28%,#fff 0 10%,#ffe680 40%,#ffbf1a)}
+.bub.mud{background:radial-gradient(circle at 30% 28%,#e0cba8 0 10%,#9b7b4f 50%,#6e5432)}
+.bub svg{width:72%;height:72%;border-radius:50%;pointer-events:none}
+.pop{position:absolute;pointer-events:none;border-radius:50%;border:3px solid #fff;animation:popr .3s ease-out forwards}
+@keyframes popr{to{transform:scale(1.6);opacity:0}}
+/* memory */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,520px);margin:0 auto}
+.card{aspect-ratio:1;padding:0;min-height:0;background:none;box-shadow:none;perspective:600px}
+.card:active{transform:none;box-shadow:none}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 0 light-dark(#b9cfe0,#0d1633)}
+.card .b{background:linear-gradient(135deg,var(--mtb),#0b80b5);color:#fff;font-weight:700;font-size:clamp(16px,4.5vw,26px);letter-spacing:1px}
+.card .f{background:#fff;transform:rotateY(180deg)}
+.card .f svg{width:80%;height:80%}
+.card.done .f{background:#e6ffe9;box-shadow:0 0 0 3px #6cc46a}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;place-items:center;padding:20px;z-index:10}
 .modal.on{display:grid}
@@ -129,7 +156,7 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
   <div class="hero">
     <div>
       <h1>Window Fun</h1>
-      <p class="sub">Five games for Spencer and Ella. Grab your squeegee!</p>
+      <p class="sub">Eight games for Spencer and Ella. Grab your squeegee!</p>
       <div class="who" id="who"><b>Who's playing?</b></div>
     </div>
     <svg class="scene" id="heroScene" viewBox="0 0 400 320" role="img" aria-label="Spencer and Ella in front of a glass building"></svg>
@@ -178,6 +205,24 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
   <div class="bar"><h2>Sky High Shine</h2><span class="stat" id="kScore">0 points</span><span class="stat" id="kTime">45 s</span></div>
   <div class="tower" id="tower"><div class="wins" id="wins"></div><div class="stage" id="stage"></div></div>
   <p class="hint">Tap dirty windows to clean them (+1). Tap <b id="kGuest">Ella</b> when you see a wave (+5). Carlos is +3. Don't tap the pigeons (-2)! Once in a while the rope gets stuck: tap the firefighter for a hero bonus (+10).</p>
+</section>
+<section class="screen" id="ladder">
+  <div class="bar"><h2>Ladder Hero</h2><span class="stat" id="lSaved">0 saved</span><span class="hearts" id="lHearts"></span></div>
+  <svg class="lad" id="lad" viewBox="0 0 300 400" role="img" aria-label="Fire truck ladder and a stuck window washing platform"></svg>
+  <button id="lHold">Hold to raise the ladder</button>
+  <p class="hint" style="text-align:center" id="lMsg">Hold the button, then let go when the top of the ladder reaches the yellow spot.</p>
+</section>
+
+<section class="screen" id="bubble">
+  <div class="bar"><h2>Bubble Pop</h2><span class="stat" id="bScore">0 points</span><span class="stat" id="bTime">30 s</span></div>
+  <div class="tank" id="tank"></div>
+  <p class="hint">Pop the bubbles (+1). Bubbles with a face are +3 and gold ones are +5. Watch out for muddy bubbles (-2)!</p>
+</section>
+
+<section class="screen" id="memory">
+  <div class="bar"><h2>Memory Match</h2><span class="stat" id="yMoves">0 moves</span><span class="stat" id="yPairs">0 of 8 pairs</span></div>
+  <div class="cards" id="cards"></div>
+  <p class="hint">Flip two cards at a time and find all the matching pairs.</p>
 </section>
 </main>
 
@@ -275,6 +320,9 @@ const GAMES=[
  {id:'spot',t:'Spot the Difference',d:'Find 7 things that changed.',b:v=>`Best: ${v} misses`,icon:'<circle cx="34" cy="34" r="20" fill="#e6f6ff" stroke-width="4"/><path d="M48 48l16 16" stroke-width="7" fill="none"/><path class="nf" d="M24 30q6-8 14-6" stroke="#fff" stroke-width="3" fill="none"/>'},
  {id:'color',t:'Coloring Book',d:'Color Spencer and Ella.',b:()=>'',icon:'<path d="M14 62l8-30 12 4-8 30z" fill="#e0606f"/><path d="M22 32l4-14 8 18z" fill="#f2c4a0"/><path d="M38 62l8-30 12 4-8 30z" fill="#28b6f0"/><path d="M46 32l4-14 8 18z" fill="#f2c4a0"/>'},
  {id:'sky',t:'Sky High Shine',d:'Clean the skyscraper fast!',b:v=>`Best: ${v} points`,icon:'<rect x="18" y="8" width="40" height="64" fill="#c9d6e3"/><path class="nf" d="M24 14h10v12H24zM42 14h10v12H42zM24 32h10v12H24zM42 32h10v12H42zM24 50h10v12H24z" fill="#7cc2ea"/><path class="nf" d="M42 50h10v12H42z" fill="#a08660"/>'},
+ {id:'ladder',t:'Ladder Hero',d:'Raise the fire truck ladder to the rescue!',b:v=>`Best: ${v} saved`,icon:'<rect x="4" y="50" width="50" height="16" rx="3" fill="#d8343f"/><circle cx="16" cy="68" r="5" fill="#333"/><circle cx="44" cy="68" r="5" fill="#333"/><path d="M50 52L64 10M58 54L72 12" stroke-width="3" fill="none"/><path d="M53 44l8 3M56 34l8 3M60 24l8 3" stroke-width="2.5" fill="none"/>'},
+ {id:'bubble',t:'Bubble Pop',d:'Pop the soap bubbles!',b:v=>`Best: ${v} points`,icon:'<circle cx="26" cy="44" r="16" fill="#e6f6ff"/><circle cx="50" cy="24" r="11" fill="#ffe680"/><circle cx="54" cy="54" r="8" fill="#e6f6ff"/><path class="nf" d="M18 38q4-6 10-6" stroke="#fff" stroke-width="3" fill="none"/>'},
+ {id:'memory',t:'Memory Match',d:'Flip cards and find the pairs.',b:v=>`Best: ${v} moves`,icon:'<rect x="8" y="10" width="26" height="34" rx="4" fill="#1fb2ef"/><rect x="42" y="10" width="26" height="34" rx="4" fill="#fff"/><rect x="8" y="50" width="26" height="20" rx="4" fill="#1fb2ef"/><rect x="42" y="50" width="26" height="20" rx="4" fill="#1fb2ef"/><circle cx="55" cy="27" r="7" fill="#ffd23f"/>'},
 ];
 function renderShell(){
   $('#chip').innerHTML=`${head(player)}<span>${player}</span>`;
@@ -486,6 +534,129 @@ function route(){
   function stop(){running=false;cancelAnimationFrame(loop);stage.classList.remove('stuck')}
   addEventListener('resize',()=>{if(current==='sky')moveStage(1)});
   games.sky={start,stop};
+}
+
+/* ---------- 6. Ladder Hero ---------- */
+{
+  const svg=$('#lad'),BASE=330,LX=128,LW=22;
+  let level,hearts,saved,len,holding=false,phase,last,raf,clock,tBase,amp,friend,running=false;
+  const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z" fill="${on?'#ff4f6e':'#cfd8e3'}" stroke="#2a2230" stroke-width="1.4"/></svg>`;
+  const hud=()=>{$('#lHearts').innerHTML=[0,1,2].map(i=>heart(i<hearts)).join('');$('#lSaved').textContent=saved+' saved'};
+  const msg=t=>{$('#lMsg').textContent=t};
+  const fname=()=>friend==='Spencer'?'Dad':'Carlos';
+  function scene(){
+    let w='';for(let r=0;r<8;r++)for(let i=0;i<3;i++)w+=`<rect x="${166+i*40}" y="${22+r*40}" width="26" height="28" rx="2" fill="#7cc2ea"/>`;
+    const fr=friend==='Spencer'?spencer():carlos();
+    const me=player==='Ella'?`<svg x="232" y="282" width="46" height="92" viewBox="0 0 80 160">${ella()}</svg>`:`<svg x="226" y="268" width="52" height="110" viewBox="0 0 100 210">${spencer()}</svg>`;
+    svg.innerHTML=`<rect class="nf" width="300" height="400" fill="#9ad8ff"/>${cloud(24,40,.8)}${cloud(70,120,.55)}
+    <g class="art"><rect x="152" y="8" width="146" height="356" fill="#c9d6e3"/>${w}</g>
+    <rect class="nf" y="360" width="300" height="40" fill="#c3c9d1"/><rect class="nf" y="360" width="300" height="5" fill="#6cc46a"/>
+    <rect id="zone" class="nf" x="${LX-9}" width="${LW+18}" height="18" rx="4" fill="#ffd23f" opacity=".6"/>
+    <g id="tgt"><path d="M112 0V-520M178 0V-520" stroke="#555" stroke-width="1.2" fill="none"/>
+      <svg x="122" y="-60" width="46" height="61" viewBox="8 14 84 112">${fr}</svg>
+      <g class="art"><rect x="106" y="0" width="78" height="8" rx="2" fill="#ffd23f"/></g></g>
+    <path id="lad2" fill="none" stroke="#2a2230" stroke-width="5.5" stroke-linecap="round"/><path id="lad1" fill="none" stroke="#eef2f6" stroke-width="3" stroke-linecap="round"/>
+    <g class="art"><rect x="4" y="322" width="118" height="34" rx="6" fill="#d8343f"/><rect x="84" y="300" width="38" height="26" rx="4" fill="#d8343f"/><rect x="92" y="305" width="24" height="12" rx="2" fill="#bfe6fb"/><rect x="12" y="330" width="62" height="5" fill="#fff"/><rect x="112" y="326" width="40" height="8" fill="#9aa6b4"/><circle cx="34" cy="358" r="10" fill="#333"/><circle cx="98" cy="358" r="10" fill="#333"/><circle cx="90" cy="296" r="4" fill="#4fc3ff"/></g>
+    ${me}`;
+  }
+  const tY=()=>tBase+amp*Math.sin(clock*(1.1+level*.08));
+  function draw(){
+    const top=BASE-len;let d='';if(len>1){d=`M${LX} ${BASE}V${top}M${LX+LW} ${BASE}V${top}`;for(let y=BASE-6;y>top+2;y-=12)d+=`M${LX} ${y}h${LW}`}
+    svg.querySelector('#lad1').setAttribute('d',d);svg.querySelector('#lad2').setAttribute('d',d);
+    const y=phase==='lower'?top:tY();
+    svg.querySelector('#tgt').setAttribute('transform',`translate(0 ${y})`);
+    const z=svg.querySelector('#zone');z.setAttribute('y',y-9);z.style.display=phase==='lower'?'none':'';
+  }
+  function frame(now){
+    if(!running)return;const dt=Math.min(50,now-last)/1000;last=now;
+    if(phase!=='lower')clock+=dt;
+    if(phase==='aim'&&holding){len+=(75+level*9)*dt;if(BASE-len<12)release()}
+    else if(phase==='lower'){len-=120*dt;if(len<=24){len=0;nextLevel()}}
+    else if(phase==='retract'){len-=280*dt;if(len<=0){len=0;phase='aim'}}
+    draw();raf=requestAnimationFrame(frame);
+  }
+  function press(){if(running&&phase==='aim'&&!$('#modal').classList.contains('on')){holding=true;beep(300,.05)}}
+  function release(){
+    if(!holding)return;holding=false;if(phase!=='aim')return;
+    const diff=(BASE-len)-tY();
+    if(Math.abs(diff)<=9){phase='lower';saved++;hud();tada();const p=Math.abs(diff)<=3;msg((p?'PERFECT! ':'Got it! ')+fname()+' is safe. Hero time!');toast(p?'Perfect rescue!':'Rescued!')}
+    else{hearts--;hud();beep(180,.2,'square');phase='retract';msg(diff<0?'Whoa, too high! Try again.':'Not high enough! Try again.');
+      if(hearts<=0){running=false;setTimeout(over,600)}}
+  }
+  function nextLevel(){
+    level++;tBase=Math.max(46,262-level*17-Math.random()*36);amp=level<3?0:Math.min(36,(level-2)*7);phase='aim';
+    msg(`Rescue ${level}: hold, then let go at the yellow spot.${amp?' Watch it swing!':''}`);
+  }
+  function over(){const rec=setBest('ladder',saved);tada();modal(head('Fire'),rec?'New hero record!':'Great job, hero!',`${player} saved ${saved} ${saved===1?'time':'times'} with the big ladder.`,[{t:'Play again',f:start},{t:'Home',f:goHome}])}
+  function start(){friend=player==='Ella'?'Spencer':'Carlos';level=0;hearts=3;saved=0;len=0;clock=0;holding=false;scene();hud();nextLevel();draw();running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+  function stop(){running=false;holding=false;cancelAnimationFrame(raf)}
+  for(const el of[$('#lHold'),svg]){
+    el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+    el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+  addEventListener('keydown',e=>{if(current==='ladder'&&e.code==='Space'){e.preventDefault();if(!e.repeat)press()}});
+  addEventListener('keyup',e=>{if(current==='ladder'&&e.code==='Space')release()});
+  games.ladder={start,stop};
+}
+
+/* ---------- 7. Bubble Pop ---------- */
+{
+  const tank=$('#tank');let bubs=[],score,tLeft,raf,last,spawnT,running=false;
+  const upd=()=>{$('#bScore').textContent=score+(score===1?' point':' points')};
+  function add(){
+    const W=tank.clientWidth,H=tank.clientHeight,r=22+Math.random()*22,k=Math.random();
+    const type=k<.08?'gold':k<.2?'mud':k<.34?'face':'plain';
+    const el=document.createElement('button');el.className='bub'+(type==='gold'||type==='mud'?' '+type:'');el.setAttribute('aria-label',type+' bubble');
+    el.style.width=el.style.height=2*r+'px';if(type==='face')el.innerHTML=head(Math.random()<.5?'Ella':'Spencer');
+    const b={el,r,type,x:Math.random()*(W-2*r),cx:0,y:H,vy:55+Math.random()*50+(30000-tLeft)/600,ph:Math.random()*6};
+    el.addEventListener('pointerdown',e=>{e.preventDefault();pop(b)});tank.appendChild(el);bubs.push(b);
+  }
+  function pop(b){
+    if(!running||b.dead)return;b.dead=true;const pts={plain:1,face:3,gold:5,mud:-2}[b.type];score=Math.max(0,score+pts);upd();b.el.remove();
+    const ring=document.createElement('div');ring.className='pop';Object.assign(ring.style,{left:b.cx+'px',top:b.y+'px',width:2*b.r+'px',height:2*b.r+'px'});tank.appendChild(ring);setTimeout(()=>ring.remove(),300);
+    const f=document.createElement('div');f.className='float';f.textContent=(pts>0?'+':'')+pts;f.style.color=pts<0?'#7a5a30':b.type==='gold'?'#c48a00':'#0b80b5';f.style.left=(b.cx+b.r-12)+'px';f.style.top=b.y+'px';tank.appendChild(f);setTimeout(()=>f.remove(),800);
+    beep(pts<0?200:480+pts*110,.08,pts<0?'square':'sine');
+  }
+  function frame(now){
+    if(!running)return;const dt=Math.min(50,now-last)/1000;last=now;tLeft-=dt*1000;$('#bTime').textContent=Math.ceil(Math.max(0,tLeft)/1000)+' s';
+    spawnT-=dt;if(spawnT<=0){spawnT=Math.max(.28,.7-(30000-tLeft)/60000);add()}
+    for(const b of bubs){if(b.dead)continue;b.y-=b.vy*dt;b.ph+=dt*2;b.cx=b.x+Math.sin(b.ph)*10;b.el.style.left=b.cx+'px';b.el.style.top=b.y+'px';if(b.y<-2*b.r){b.dead=true;b.el.remove()}}
+    bubs=bubs.filter(b=>!b.dead);
+    if(tLeft<=0){running=false;tada();const rec=setBest('bubble',score);modal(head(player),rec?'New high score!':'Pop-tastic!',`${player} scored ${score} points popping bubbles.`,[{t:'Play again',f:start},{t:'Home',f:goHome}]);return}
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    tank.innerHTML=`<div class="washer">${player==='Ella'?`<svg viewBox="0 0 80 160">${ella()}</svg>`:`<svg viewBox="0 0 100 210">${spencer({squeegee:true})}</svg>`}</div>`;
+    bubs=[];score=0;tLeft=30000;spawnT=0;upd();running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  games.bubble={start,stop};
+}
+
+/* ---------- 8. Memory Match ---------- */
+{
+  const ICONS={
+    Spencer:()=>head('Spencer'),Ella:()=>head('Ella'),Carlos:()=>head('Carlos'),Fire:()=>head('Fire'),
+    pigeon:()=>`<svg viewBox="-4 -10 68 70">${pigeon}</svg>`,
+    bucket:()=>`<svg viewBox="0 0 60 60" class="art"><path d="M12 24h36l-5 30H17z" fill="#28b6f0"/><path d="M14 26q16-26 32 0" fill="none" stroke-width="2.5"/></svg>`,
+    squeegee:()=>`<svg viewBox="0 0 60 60" class="art"><path d="M42 56L30 20" stroke-width="4" fill="none"/><rect x="12" y="12" width="36" height="9" rx="3" fill="#ffd23f" transform="rotate(-18 30 16)"/></svg>`,
+    sun:()=>`<svg viewBox="0 0 60 60"><path d="M30 5v8M30 47v8M5 30h8M47 30h8M12 12l6 6M42 42l6 6M12 48l6-6M42 18l6-6" stroke="#e6a800" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="13" fill="#ffd23f" stroke="#e6a800" stroke-width="2"/></svg>`,
+  };
+  const box=$('#cards');let deck,open,moves,matched,lock;
+  const upd=()=>{$('#yMoves').textContent=moves+(moves===1?' move':' moves');$('#yPairs').textContent=`${matched} of 8 pairs`};
+  function start(){
+    deck=shuffle(Object.keys(ICONS).flatMap(k=>[k,k]));open=[];moves=0;matched=0;lock=false;
+    box.innerHTML=deck.map((k,i)=>`<button class="card" data-i="${i}" aria-label="Card ${i+1}"><span class="in"><span class="b">MTB</span><span class="f">${ICONS[k]()}</span></span></button>`).join('');upd();
+  }
+  box.onclick=e=>{
+    const c=e.target.closest('.card');if(!c||lock||c.classList.contains('up'))return;c.classList.add('up');beep(600,.05);open.push(c);
+    if(open.length<2)return;moves++;const[a,b]=open;open=[];
+    if(deck[a.dataset.i]===deck[b.dataset.i]){a.classList.add('done');b.classList.add('done');matched++;setTimeout(()=>beep(900,.12,'triangle'),200);
+      if(matched===8){const rec=setBest('memory',moves,true);setTimeout(()=>{tada();modal(head(player),'All matched!',`${player} found every pair in ${moves} moves${rec?' — a new best!':'.'}`,[{t:'Play again',f:start},{t:'Home',f:goHome}])},600)}}
+    else{lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},850)}
+    upd();
+  };
+  games.memory={start};
 }
 
 addEventListener('hashchange',route);
