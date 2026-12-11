@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Window Fun</title>
-<meta name="claude:search" content="A family game app with eight window-washing mini games starring a cartoon dad and his daughter: wipe grimy windows clean, solve mazes, spot the differences, color a picture, tap dirty skyscraper windows, raise a fire truck ladder to rescue a stuck window washer, pop soap bubbles and match memory cards. Bright sky-blue cartoon style with big buttons for phones and tablets. Like a kids' activity book turned into a casual touch game.">
+<meta name="claude:search" content="A family game app with fourteen window-washing games and toys, including a two-player race, a guess-who foggy window, a dress-up doll and a sound board, starring a cartoon dad and his daughter: wipe grimy windows clean, solve mazes, spot the differences, color a picture, tap dirty skyscraper windows, raise a fire truck ladder to rescue a stuck window washer, drop a rope from the roof, catch soapy drips in a bucket, pop soap bubbles and match memory cards. Bright sky-blue cartoon style with big buttons for phones and tablets. Like a kids' activity book turned into a casual touch game.">
 <meta name="theme-color" content="#1fb2ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -131,6 +131,51 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
 .card .f{background:#fff;transform:rotateY(180deg)}
 .card .f svg{width:80%;height:80%}
 .card.done .f{background:#e6ffe9;box-shadow:0 0 0 3px #6cc46a}
+/* race */
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rlab{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;margin-bottom:6px}
+.rlab svg{width:34px;height:34px;border-radius:50%;background:var(--glass)}
+.rpane{position:relative;aspect-ratio:1;border:10px solid #f4f6f9;border-radius:10px;box-shadow:0 0 0 3px var(--line),0 10px 24px rgba(10,40,80,.2);overflow:hidden;background:#fff}
+.rpane>svg,.rpane>canvas,.rpane>.rcount{position:absolute;inset:0;width:100%;height:100%}
+.rpane canvas{touch-action:none}
+.rcount{display:grid;place-items:center;font-size:clamp(34px,9vw,72px);font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);pointer-events:none}
+@media(max-width:600px){.race{grid-template-columns:1fr;gap:8px}.rpane{aspect-ratio:auto;height:31vh}.race .progress{margin:6px 0}}
+/* drips */
+.drip{position:relative;width:min(100%,560px);height:min(64vh,560px);margin:0 auto;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,transparent 0 8%,#c9d6e3 8% 92%,transparent 92%),linear-gradient(#9ad8ff,#dff3ff);box-shadow:0 10px 30px rgba(10,40,80,.18);touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.dplat{position:absolute;left:0;top:0;width:110px;will-change:transform;pointer-events:none}
+.dcatch{position:absolute;left:0;bottom:4px;width:96px;will-change:transform;pointer-events:none}
+.dplat>svg,.dcatch>svg{width:100%;height:auto;display:block;overflow:visible}
+.drop{position:absolute;left:0;top:0;width:18px;height:25px;pointer-events:none}
+.drop svg{width:100%;height:100%;display:block}
+/* rope */
+.bigred{display:block;margin:14px auto 0;font-size:20px;min-height:62px;padding:10px 30px;background:#d8343f;box-shadow:0 5px 0 #8f1d26;touch-action:manipulation}
+.bigred:active{box-shadow:0 1px 0 #8f1d26}
+/* guess */
+.fog{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.92),rgba(225,238,248,.96));pointer-events:none}
+#gPic{transform:scale(1.08)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,560px);margin:14px auto 0}
+.choices button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:start;padding:6px 12px 6px 6px;font-size:18px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-dark(#b9cfe0,#0d1633);border:3px solid transparent}
+.choices svg{width:44px;height:44px;flex:none;border-radius:50%;background:var(--glass)}
+.choices button:disabled{opacity:.4;cursor:default}
+.choices button.yes{border-color:#6cc46a;background:light-dark(#e6ffe9,#1f4a2a)}
+/* dress */
+.dresswrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.dzpic{background:linear-gradient(#bfe6fb,#f4fbff);border-radius:22px;padding:10px;box-shadow:0 10px 30px rgba(10,40,80,.15)}
+.dzpic svg{width:100%;height:auto;max-height:62vh;display:block}
+.opt h3{font-size:18px;margin:12px 0 6px}
+.opt .row{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:44px;padding:6px 14px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 light-dark(#b9cfe0,#0d1633);border:3px solid transparent}
+.opt button[aria-pressed=true]{border-color:var(--mtb);background:light-dark(#e3f6ff,#21407a)}
+.opt button.swc{width:46px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.opt button.swc[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+/* sounds */
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,160px),1fr));gap:12px}
+.snd{display:grid;justify-items:center;align-content:center;gap:8px;min-height:124px;padding:12px 8px;border-radius:20px;font-size:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.snd:active{box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.snd svg{width:58px;height:58px;background:#fff;border-radius:50%;padding:6px}
+.snd.play{animation:wig .35s}
+@keyframes wig{25%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(4deg) scale(1.05)}}
+@media(max-width:700px){.dresswrap{grid-template-columns:1fr}.dzpic svg{max-height:42vh}}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;place-items:center;padding:20px;z-index:10}
 .modal.on{display:grid}
@@ -156,7 +201,7 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
   <div class="hero">
     <div>
       <h1>Window Fun</h1>
-      <p class="sub">Eight games for Spencer and Ella. Grab your squeegee!</p>
+      <p class="sub">Fourteen games for Spencer and Ella. Grab your squeegee!</p>
       <div class="who" id="who"><b>Who's playing?</b></div>
     </div>
     <svg class="scene" id="heroScene" viewBox="0 0 400 320" role="img" aria-label="Spencer and Ella in front of a glass building"></svg>
@@ -224,6 +269,44 @@ button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 light-da
   <div class="cards" id="cards"></div>
   <p class="hint">Flip two cards at a time and find all the matching pairs.</p>
 </section>
+<section class="screen" id="race">
+  <div class="bar"><h2>Race to Clean</h2><span class="stat" id="rTally">Spencer 0, Ella 0</span><button id="rGo">Start the race</button></div>
+  <div class="race">
+    <div><div class="rlab" id="rL0"></div><div class="rpane"><svg id="rRoom0" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"></svg><canvas id="rc0"></canvas><div class="rcount" id="rCount0"></div></div><div class="progress"><i id="rP0"></i></div></div>
+    <div><div class="rlab" id="rL1"></div><div class="rpane"><svg id="rRoom1" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"></svg><canvas id="rc1"></canvas><div class="rcount" id="rCount1"></div></div><div class="progress"><i id="rP1"></i></div></div>
+  </div>
+  <p class="hint">Two players, one screen! Spencer wipes one window and Ella wipes the other at the same time. Whoever gets their window sparkling first wins.</p>
+</section>
+
+<section class="screen" id="drips">
+  <div class="bar"><h2>Catch the Drips</h2><span class="stat" id="dScore">0 points</span><span class="stat" id="dTime">40 s</span></div>
+  <div class="drip" id="drip"><div class="dplat" id="dPlat"></div><div class="dcatch" id="dCatch"></div></div>
+  <p class="hint">Slide your finger across the game (or use the arrow keys) to move the bucket. Blue drops are +1 and gold drops are +5. Dodge the mud drops (-3)!</p>
+</section>
+
+<section class="screen" id="rope">
+  <div class="bar"><h2>Rope Rescue</h2><span class="stat" id="oSaved">0 saved</span><span class="hearts" id="oHearts"></span></div>
+  <svg class="lad" id="ropeSvg" viewBox="0 0 300 400" role="img" aria-label="A rope swinging from a rooftop above a stuck window washing platform"></svg>
+  <button class="bigred" id="oDrop">Drop the rope!</button>
+  <p class="hint" style="text-align:center" id="oMsg">Tap when the swinging rope is right above your friend.</p>
+</section>
+<section class="screen" id="guess">
+  <div class="bar"><h2>Who's Behind the Window?</h2><span class="stat" id="gRound">Round 1 of 8</span><span class="stat" id="gScore">0 points</span></div>
+  <div class="pane"><svg id="gPic" viewBox="0 0 300 300"></svg><div class="fog" id="gFog"></div></div>
+  <div class="choices" id="gChoices"></div>
+  <p class="hint" style="text-align:center">The window is foggy! Guess who's behind it. The sooner you guess right, the more points you get.</p>
+</section>
+
+<section class="screen" id="dress">
+  <div class="bar"><h2>Dress Up Spencer</h2><button id="dzMagic">Surprise me</button><button class="ghost" id="dzReset">Back to normal</button></div>
+  <div class="dresswrap"><div class="dzpic" id="dzPic"></div><div id="dzOpts"></div></div>
+</section>
+
+<section class="screen" id="sounds">
+  <div class="bar"><h2>Sound Board</h2></div>
+  <div class="sounds" id="sbGrid"></div>
+  <p class="hint">Tap a button to play a sound. Turn your volume up! The talking buttons use your device's voice.</p>
+</section>
 </main>
 
 <div class="modal" id="modal"><div><div id="mPic"></div><h3 id="mHead"></h3><p id="mText"></p><div class="btns" id="mBtns"></div></div></div>
@@ -247,6 +330,8 @@ function beep(f=660,d=.12,type='sine'){try{ac=ac||new (window.AudioContext||wind
 const tada=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle'),i*110));
 
 /* ---------- characters ---------- */
+const STACHE='<path d="M36 62q6-7 14-5q8-2 14 5q-2 4-7 3.5q-4-1.5-7-0.5q-3-1-7 .5q-5 .5-7-3.5z"/>';
+const BEARD={full:'<path d="M30 50q0 31 20 33q20-2 20-33q-3 9-8 12q-12-4-24 0q-5-3-8-12z"/>',long:'<path d="M29 50q-3 46 21 48q24-2 21-48q-3 9-8 12q-12-4-24 0q-5-3-8-12z"/>',short:'<path d="M32 54q1 22 18 24q17-2 18-24q-3 7-7 9q-11-3-22 0q-4-2-7-9z"/>',stache:''};
 function spencer(o={}){
   const c={skin:'#f2c4a0',hair:'#8a6a4d',beard:'#7e6a56',cap:'#262b38',logo:'#28b6f0',shirt:'#e0606f',shorts:'#2459c9',shoes:'#3b3b44',smiley:'#ffd23f',hasSmiley:true,beardOn:true,curls:true,mustache:false,squeegee:false,...o};
   if(o.line)for(const k of['skin','hair','beard','cap','logo','shirt','shorts','shoes','smiley'])c[k]=o.fills?.['s-'+k]||'#fff';
@@ -260,13 +345,13 @@ function spencer(o={}){
   ${P('skin','<rect x="43" y="64" width="14" height="16"/>')}
   ${c.curls?P('hair','<circle cx="29" cy="50" r="9"/><circle cx="71" cy="50" r="9"/><circle cx="31" cy="63" r="7"/><circle cx="69" cy="63" r="7"/>'):''}
   ${P('skin','<circle cx="50" cy="50" r="20"/>')}
-  ${c.beardOn?P('beard','<path d="M30 50q0 31 20 33q20-2 20-33q-3 9-8 12q-12-4-24 0q-5-3-8-12z"/><path d="M36 62q6-7 14-5q8-2 14 5q-2 4-7 3.5q-4-1.5-7-0.5q-3-1-7 .5q-5 .5-7-3.5z"/>')+(o.line?'':'<path class="nf" d="M40 71l1.5 4M45 75l.5 4.5M50 76.5v4.5M55 75l-.5 4.5M60 71l-1.5 4M43 60l3 1M57 60l-3 1" stroke="#ddd6cc" stroke-width="1.1" stroke-linecap="round" fill="none"/>'):''}
+  ${c.beardOn?P('beard',(BEARD[c.beardStyle]??BEARD.full)+STACHE)+(o.line||c.beardStyle==='short'||c.beardStyle==='stache'?'':'<path class="nf" d="M40 71l1.5 4M45 75l.5 4.5M50 76.5v4.5M55 75l-.5 4.5M60 71l-1.5 4M43 60l3 1M57 60l-3 1" stroke="#ddd6cc" stroke-width="1.1" stroke-linecap="round" fill="none"/>'):''}
   ${c.mustache?'<path d="M40 61q5-5 10-1q5-4 10 1q-5 5-10 1q-5 4-10-1z" fill="#2b2320"/>':''}
   <circle class="nf" cx="43" cy="48" r="2.4" fill="#2a2230"/><circle class="nf" cx="57" cy="48" r="2.4" fill="#2a2230"/>
   <path d="M39 43q4-3 8-1M53 42q4-2 8 1" fill="none"/><path d="M50 49q-3 6 1 7" fill="none"/>
   <path d="M45 66.5q5 4 10 0" fill="${c.beardOn?'#5a3a3a':'none'}"/>
-  ${P('cap','<path d="M29 40q1-23 21-23t21 23z"/><path d="M24 41q26-9 52 0q-26 7-52 0z"/>')}
-  <text class="p" data-p="s-logo" x="50" y="34" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Fredoka,sans-serif" fill="${c.logo}">${c.capText||'MTB'}</text>
+  ${c.capOn===false?'':`${P('cap','<path d="M29 40q1-23 21-23t21 23z"/><path d="M24 41q26-9 52 0q-26 7-52 0z"/>')}
+  <text class="p" data-p="s-logo" x="50" y="34" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Fredoka,sans-serif" fill="${c.logo}">${c.capText||'MTB'}</text>`}
   ${c.squeegee?'<path d="M96 50l-6-22" stroke-width="3" fill="none"/><rect x="80" y="20" width="22" height="7" rx="2" fill="#ffd23f" transform="rotate(-14 91 24)"/>':''}
   </g>`;
 }
@@ -321,6 +406,12 @@ const GAMES=[
  {id:'ladder',t:'Ladder Hero',d:'Raise the fire truck ladder to the rescue!',b:v=>`Best: ${v} saved`,icon:'<rect x="4" y="50" width="50" height="16" rx="3" fill="#d8343f"/><circle cx="16" cy="68" r="5" fill="#333"/><circle cx="44" cy="68" r="5" fill="#333"/><path d="M50 52L64 10M58 54L72 12" stroke-width="3" fill="none"/><path d="M53 44l8 3M56 34l8 3M60 24l8 3" stroke-width="2.5" fill="none"/>'},
  {id:'bubble',t:'Bubble Pop',d:'Pop the soap bubbles!',b:v=>`Best: ${v} points`,icon:'<circle cx="26" cy="44" r="16" fill="#e6f6ff"/><circle cx="50" cy="24" r="11" fill="#ffe680"/><circle cx="54" cy="54" r="8" fill="#e6f6ff"/><path class="nf" d="M18 38q4-6 10-6" stroke="#fff" stroke-width="3" fill="none"/>'},
  {id:'memory',t:'Memory Match',d:'Flip cards and find the pairs.',b:v=>`Best: ${v} moves`,icon:'<rect x="8" y="10" width="26" height="34" rx="4" fill="#1fb2ef"/><rect x="42" y="10" width="26" height="34" rx="4" fill="#fff"/><rect x="8" y="50" width="26" height="20" rx="4" fill="#1fb2ef"/><rect x="42" y="50" width="26" height="20" rx="4" fill="#1fb2ef"/><circle cx="55" cy="27" r="7" fill="#ffd23f"/>'},
+ {id:'race',t:'Race to Clean',d:'Two players: who cleans first?',b:()=>'',icon:'<rect x="6" y="14" width="30" height="48" rx="3" fill="#bfe6fb"/><rect x="40" y="14" width="30" height="48" rx="3" fill="#bfe6fb"/><path class="nf" d="M6 14h30v26q-15 4-30-4zM40 14h30v14q-15 6-30 0z" fill="#a08660" opacity=".8"/>'},
+ {id:'drips',t:'Catch the Drips',d:'Catch the soapy drops in your bucket.',b:v=>`Best: ${v} points`,icon:'<path d="M38 8q10 14 10 20a10 10 0 0 1-20 0q0-6 10-20z" fill="#3aa8f0"/><path d="M20 44h36l-5 26H25z" fill="#28b6f0"/><path d="M22 46q16-18 32 0" fill="none" stroke-width="2.5"/>'},
+ {id:'rope',t:'Rope Rescue',d:'Drop the rope from the roof at just the right time!',b:v=>`Best: ${v} saved`,icon:'<rect x="4" y="8" width="68" height="8" fill="#2a3245"/><path d="M38 16L52 50" stroke="#c98a3a" stroke-width="3" fill="none"/><circle cx="52" cy="52" r="4" fill="#9aa6b4"/><rect x="14" y="58" width="40" height="6" rx="2" fill="#ffd23f"/>'},
+ {id:'guess',t:'Who\'s Behind the Window?',d:'Guess who it is before the fog clears.',b:v=>`Best: ${v} points`,icon:'<rect x="8" y="8" width="60" height="60" rx="4" fill="#bfe6fb"/><circle class="nf" cx="38" cy="36" r="14" fill="#f2c4a0" opacity=".5"/><rect class="nf" x="8" y="8" width="60" height="60" rx="4" fill="#fff" opacity=".55"/><text x="38" y="48" text-anchor="middle" font-size="32" font-weight="700" font-family="Fredoka,sans-serif" fill="#1d2433">?</text>'},
+ {id:'dress',t:'Dress Up Spencer',d:'Hats, glasses, beards and capes.',b:()=>'',icon:'<path d="M14 40q2-26 24-26t24 26z" fill="#ffd23f"/><path d="M14 40l4-22 10 9 10-15 10 15 10-9 4 22z" fill="#ffd23f"/><circle cx="28" cy="54" r="8" fill="none" stroke-width="3"/><circle cx="48" cy="54" r="8" fill="none" stroke-width="3"/><path d="M36 54h4" stroke-width="3"/>'},
+ {id:'sounds',t:'Sound Board',d:'Squeaks, sirens, splashes and more.',b:()=>'',icon:'<path d="M14 30h12l14-12v40L26 46H14z" fill="#1fb2ef"/><path d="M48 26q8 12 0 24M54 18q14 20 0 40" fill="none" stroke-width="3.5"/>'},
 ];
 function renderShell(){
   $('#chip').innerHTML=`${head(player)}<span>${player}</span>`;
@@ -655,6 +746,256 @@ function route(){
     upd();
   };
   games.memory={start};
+}
+
+/* ---------- 9. Race to Clean ---------- */
+{
+  const who=['Spencer','Ella'];
+  const P=[0,1].map(i=>({cv:$('#rc'+i),room:$('#rRoom'+i),bar:$('#rP'+i),cnt:$('#rCount'+i),pts:new Map()}));
+  P.forEach(p=>{p.ctx=p.cv.getContext('2d')});
+  let live=false,check,timers=[],tally=LS.get('race',{Spencer:0,Ella:0});
+  const showTally=()=>{$('#rTally').textContent=`Spencer ${tally.Spencer}, Ella ${tally.Ella}`};
+  const rooms=[`<g transform="translate(106 118) scale(1.12)">${ella()}</g>`,`<g transform="translate(92 62) scale(1.14)">${spencer()}</g>`];
+  function grime(p){
+    const r=p.cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);p.cv.width=Math.max(1,r.width*dp|0);p.cv.height=Math.max(1,r.height*dp|0);
+    const c=p.ctx,W=p.cv.width,H=p.cv.height;c.globalCompositeOperation='source-over';c.fillStyle='#8f7752';c.fillRect(0,0,W,H);
+    for(let i=0;i<120;i++){c.fillStyle=`rgba(${60+rnd(80)},${45+rnd(60)},${20+rnd(40)},${.15+Math.random()*.35})`;c.beginPath();c.arc(Math.random()*W,Math.random()*H,Math.max(W,H)*(.01+Math.random()*.05),0,7);c.fill()}
+    for(let s=0;s<3;s++){const x=W*(.1+Math.random()*.8),y=H*(.1+Math.random()*.7);c.fillStyle='#f3efe2';for(let i=0;i<6;i++){c.beginPath();c.arc(x+(Math.random()-.5)*W*.06,y+(Math.random()-.3)*H*.08,Math.max(W,H)*(.008+Math.random()*.018),0,7);c.fill()}}
+  }
+  function wipe(p,a,b){const c=p.ctx;c.globalCompositeOperation='destination-out';c.lineCap='round';c.lineWidth=Math.max(p.cv.width,p.cv.height)*.14;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+  P.forEach(p=>{
+    const pt=e=>{const r=p.cv.getBoundingClientRect();return{x:(e.clientX-r.left)*p.cv.width/r.width,y:(e.clientY-r.top)*p.cv.height/r.height}};
+    p.cv.addEventListener('pointerdown',e=>{if(!live)return;try{p.cv.setPointerCapture(e.pointerId)}catch(_){}const q=pt(e);p.pts.set(e.pointerId,q);wipe(p,q,q)});
+    p.cv.addEventListener('pointermove',e=>{const l=p.pts.get(e.pointerId);if(!l||!live)return;const q=pt(e);wipe(p,l,q);p.pts.set(e.pointerId,q)});
+    const up=e=>p.pts.delete(e.pointerId);p.cv.addEventListener('pointerup',up);p.cv.addEventListener('pointercancel',up);
+  });
+  function measure(){
+    if(!live)return;
+    P.forEach((p,i)=>{const d=p.ctx.getImageData(0,0,p.cv.width,p.cv.height).data;let n=0,c=0;for(let k=3;k<d.length;k+=4*23){n++;if(d[k]<40)c++}p.pc=c/n;p.bar.style.width=Math.min(100,p.pc/.9*100)+'%'});
+    const done=P.map((p,i)=>p.pc>=.9?i:-1).filter(i=>i>=0);
+    if(done.length){const i=done.length>1?(P[0].pc>=P[1].pc?0:1):done[0];win(i)}
+  }
+  function win(i){
+    live=false;clearInterval(check);P[i].ctx.clearRect(0,0,P[i].cv.width,P[i].cv.height);P[i].cnt.textContent='WINNER!';
+    tally[who[i]]=(tally[who[i]]||0)+1;LS.set('race',tally);showTally();tada();
+    setTimeout(()=>modal(head(who[i]),`${who[i]} wins!`,`${who[i]}'s window is sparkling first. Score so far: Spencer ${tally.Spencer}, Ella ${tally.Ella}.`,[{t:'Race again',f:()=>{start();go()}},{t:'Home',f:goHome}]),500);
+  }
+  function go(){
+    if(live)return;timers.forEach(clearTimeout);timers=[];P.forEach(p=>{grime(p);p.bar.style.width='0';p.pts.clear()});
+    [3,2,1].forEach((n,k)=>timers.push(setTimeout(()=>{P.forEach(p=>p.cnt.textContent=n);beep(440,.12,'triangle')},k*700)));
+    timers.push(setTimeout(()=>{P.forEach(p=>p.cnt.textContent='GO!');beep(880,.25,'triangle');live=true;clearInterval(check);check=setInterval(measure,250)},2100));
+    timers.push(setTimeout(()=>P.forEach(p=>{if(p.cnt.textContent==='GO!')p.cnt.textContent=''}),2900));
+  }
+  function start(){
+    live=false;clearInterval(check);timers.forEach(clearTimeout);timers=[];showTally();
+    P.forEach((p,i)=>{p.room.innerHTML=`<rect class="nf" width="300" height="300" fill="#fbe8c8"/><rect class="nf" y="230" width="300" height="70" fill="#d9a066"/>${rooms[i]}`;$('#rL'+i).innerHTML=`${head(who[i])}<span>${who[i]}'s window</span>`;p.bar.style.width='0';p.cnt.textContent='Ready?'});
+    requestAnimationFrame(()=>P.forEach(grime));
+  }
+  function stop(){live=false;clearInterval(check);timers.forEach(clearTimeout)}
+  $('#rGo').onclick=go;
+  games.race={start,stop};
+}
+
+/* ---------- 10. Catch the Drips ---------- */
+{
+  const box=$('#drip'),plat=$('#dPlat'),cat=$('#dCatch');
+  let drops=[],score,tLeft,raf,last,spawnT,running=false,px,pv,bx,W,H,keys={},dripper;
+  const dropSvg=c=>`<svg viewBox="0 0 20 28"><path d="M10 1Q18 14 18 19a8 8 0 0 1-16 0Q2 14 10 1z" fill="${c}" stroke="#2a2230" stroke-width="1.5"/><path d="M6 18q0-3 2-5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+  const upd=()=>{$('#dScore').textContent=score+(score===1?' point':' points')};
+  function add(){
+    const r=Math.random(),type=r<.1?'gold':r<.26?'mud':'blue';
+    const el=document.createElement('div');el.className='drop';el.innerHTML=dropSvg(type==='gold'?'#ffc21a':type==='mud'?'#7a5a34':'#3aa8f0');box.appendChild(el);
+    drops.push({el,type,x:px+(Math.random()-.5)*50,y:66,vy:20+Math.random()*30});
+  }
+  function frame(now){
+    if(!running)return;const dt=Math.min(50,now-last)/1000;last=now;tLeft-=dt*1000;const el=(40000-tLeft)/1000;
+    $('#dTime').textContent=Math.ceil(Math.max(0,tLeft)/1000)+' s';
+    const sp=70+el*4;px+=Math.sign(pv)*sp*dt;if(px<60){px=60;pv=1}else if(px>W-60){px=W-60;pv=-1}else if(Math.random()<dt*.6)pv=-pv;
+    plat.style.transform=`translateX(${px-55}px)`;
+    if(keys.ArrowLeft)bx-=420*dt;if(keys.ArrowRight)bx+=420*dt;bx=Math.max(40,Math.min(W-40,bx));cat.style.transform=`translateX(${bx-48}px)`;
+    spawnT-=dt;if(spawnT<=0){spawnT=Math.max(.32,.85-el/70);add()}
+    const cy=H-62;
+    for(const d of drops){
+      if(d.dead)continue;d.vy+=420*dt;d.y+=d.vy*dt;d.el.style.left=(d.x-9)+'px';d.el.style.top=d.y+'px';
+      if(d.y+22>=cy&&d.y+22<cy+22&&Math.abs(d.x-bx)<42){
+        d.dead=true;d.el.remove();const pts={blue:1,gold:5,mud:-3}[d.type];score=Math.max(0,score+pts);upd();
+        const f=document.createElement('div');f.className='float';f.textContent=(pts>0?'+':'')+pts;f.style.color=pts<0?'#7a5a30':d.type==='gold'?'#c48a00':'#0b80b5';f.style.left=(bx-14)+'px';f.style.top=(cy-34)+'px';box.appendChild(f);setTimeout(()=>f.remove(),800);
+        beep(pts<0?190:pts>1?1100:640,.08,pts<0?'square':'sine');
+      }else if(d.y>H){d.dead=true;d.el.remove()}
+    }
+    drops=drops.filter(d=>!d.dead);
+    if(tLeft<=0){running=false;tada();const rec=setBest('drips',score);modal(head(player),rec?'New high score!':'Bucket full!',`${player} caught ${score} points of soapy water.`,[{t:'Play again',f:start},{t:'Home',f:goHome}]);return}
+    raf=requestAnimationFrame(frame);
+  }
+  const moveTo=e=>{if(!running)return;const r=box.getBoundingClientRect();bx=e.clientX-r.left};
+  box.addEventListener('pointerdown',e=>{try{box.setPointerCapture(e.pointerId)}catch(_){}moveTo(e)});
+  box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure)moveTo(e)});
+  addEventListener('keydown',e=>{if(current==='drips'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();keys[e.key]=true}});
+  addEventListener('keyup',e=>{keys[e.key]=false});
+  function start(){
+    W=box.clientWidth;H=box.clientHeight;dripper=player==='Ella'?'Spencer':'Carlos';
+    const crop=`<svg x="27" y="2" width="56" height="58" viewBox="10 14 80 84">${dripper==='Spencer'?spencer({squeegee:true}):carlos({squeegee:true})}</svg>`;
+    plat.innerHTML=`<svg viewBox="0 0 110 76" class="art"><path d="M8 62V-60M102 62V-60" stroke="#555" stroke-width="1.5" fill="none"/>${crop}<rect x="2" y="58" width="106" height="9" rx="2" fill="#ffd23f"/></svg>`;
+    const me=player==='Ella'?`<svg x="22" y="-16" width="56" height="56" viewBox="16 10 62 62">${ella()}</svg>`:`<svg x="22" y="-16" width="56" height="56" viewBox="18 14 64 64">${spencer()}</svg>`;
+    cat.innerHTML=`<svg viewBox="0 0 100 100" class="art">${me}<path d="M14 44h72l-8 52H22z" fill="#28b6f0"/><path d="M16 46q34-30 68 0" fill="none" stroke-width="3"/><path class="nf" d="M24 52h52" stroke="#bfe9ff" stroke-width="5" opacity=".7"/></svg>`;
+    drops.forEach(d=>d.el.remove());drops=[];box.querySelectorAll('.float').forEach(f=>f.remove());
+    score=0;tLeft=40000;spawnT=.8;px=W/2;pv=1;bx=W/2;keys={};upd();running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  games.drips={start,stop};
+}
+
+/* ---------- 11. Rope Rescue ---------- */
+{
+  const svg=$('#ropeSvg'),PX=150,PY=60,L=112;
+  let level,hearts,saved,phase,clock,last,raf,running=false,fBase,fAmp,fy,fyCur,fxLock,ex,ey0,ropeY,friend;
+  const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z" fill="${on?'#ff4f6e':'#cfd8e3'}" stroke="#2a2230" stroke-width="1.4"/></svg>`;
+  const hud=()=>{$('#oHearts').innerHTML=[0,1,2].map(i=>heart(i<hearts)).join('');$('#oSaved').textContent=saved+' saved'};
+  const msg=t=>{$('#oMsg').textContent=t};
+  const fname=()=>friend==='Spencer'?'Dad':'Carlos';
+  const fx=()=>fBase+fAmp*Math.sin(clock*.9);
+  const tol=()=>Math.max(11,24-level*1.3);
+  function scene(){
+    let w='';for(let r=0;r<8;r++)for(let i=0;i<6;i++)w+=`<rect x="${14+i*48}" y="${76+r*42}" width="30" height="30" rx="2" fill="#7cc2ea"/>`;
+    const fr=friend==='Spencer'?spencer():carlos();
+    const me=player==='Ella'?`<svg x="160" y="12" width="26" height="52" viewBox="0 0 80 160">${ella()}</svg>`:`<svg x="158" y="2" width="28" height="60" viewBox="0 0 100 210">${spencer()}</svg>`;
+    svg.innerHTML=`<rect class="nf" width="300" height="400" fill="#9ad8ff"/>${cloud(20,14,.6)}${cloud(222,20,.5)}
+    <g class="art"><rect x="0" y="62" width="300" height="340" fill="#c9d6e3"/>${w}<rect x="-2" y="58" width="304" height="8" fill="#2a3245"/>
+    <rect x="128" y="50" width="44" height="8" rx="2" fill="#9aa6b4"/><rect x="146" y="40" width="8" height="18" fill="#9aa6b4"/></g>
+    ${me}<svg x="186" y="8" width="26" height="26" viewBox="18 14 64 64">${firefighter()}</svg>
+    <path id="fl" stroke="#555" stroke-width="1.2" fill="none"/>
+    <g id="fg"><svg x="-23" y="-60" width="46" height="61" viewBox="8 14 84 112">${fr}</svg><g class="art"><rect x="-38" y="0" width="76" height="8" rx="2" fill="#ffd23f"/></g></g>
+    <rect id="zone" class="nf" width="1" height="6" y="0" rx="3" fill="#ffd23f" opacity=".75"/>
+    <path id="rp" stroke="#c98a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g id="hk" class="art"><circle r="4" fill="#9aa6b4"/><path d="M0 4q0 6 5 5" fill="none" stroke-width="1.6"/></g>`;
+  }
+  function draw(){
+    let hx,hy;
+    if(phase==='swing'){const th=.95*Math.sin(clock*(1.4+level*.15));hx=PX+L*Math.sin(th);hy=PY+L*Math.cos(th);svg.querySelector('#rp').setAttribute('d',`M${PX} ${PY}L${hx} ${hy}`);ex=hx;ey0=hy}
+    else{hx=ex;hy=ropeY;svg.querySelector('#rp').setAttribute('d',`M${PX} ${PY}L${ex} ${Math.min(ey0,ropeY)}L${ex} ${ropeY}`)}
+    svg.querySelector('#hk').setAttribute('transform',`translate(${hx} ${hy})`);
+    const x=phase==='swing'?fx():fxLock;
+    svg.querySelector('#fg').setAttribute('transform',`translate(${x} ${fyCur})`);
+    svg.querySelector('#fl').setAttribute('d',`M${x-34} 62V${fyCur}M${x+34} 62V${fyCur}`);
+    const z=svg.querySelector('#zone'),t=tol();z.setAttribute('x',x-t);z.setAttribute('width',2*t);z.setAttribute('y',fyCur-72);z.style.display=phase==='lift'?'none':'';
+  }
+  function frame(now){
+    if(!running)return;const dt=Math.min(50,now-last)/1000;last=now;
+    if(phase==='swing')clock+=dt;
+    else if(phase==='drop'){ropeY+=430*dt;if(ropeY>=fy-46){ropeY=fy-46;judge()}}
+    else if(phase==='reel'){ropeY-=520*dt;if(ropeY<=ey0){phase='swing'}}
+    else if(phase==='lift'){fyCur-=150*dt;ropeY=fyCur-46;if(fyCur<=96)nextLevel()}
+    draw();raf=requestAnimationFrame(frame);
+  }
+  function dropRope(){if(!running||phase!=='swing'||$('#modal').classList.contains('on'))return;fxLock=fx();ropeY=ey0;phase='drop';beep(330,.08)}
+  function judge(){
+    const d=ex-fxLock;
+    if(Math.abs(d)<=tol()){phase='lift';saved++;hud();tada();const p=Math.abs(d)<=tol()/3;msg((p?'PERFECT! ':'Got it! ')+fname()+' grabbed the rope. Up we go!');toast(p?'Perfect rescue!':'Rescued!')}
+    else{hearts--;hud();beep(180,.2,'square');phase='reel';msg(d<0?'Too far left! Try again.':'Too far right! Try again.');if(hearts<=0){running=false;setTimeout(over,600)}}
+  }
+  function nextLevel(){
+    level++;fy=210+Math.random()*120;fyCur=fy;fBase=85+Math.random()*130;fAmp=level<3?0:Math.min(55,(level-2)*12);fBase=Math.max(60+fAmp,Math.min(240-fAmp,fBase));phase='swing';
+    msg(`Rescue ${level}: tap when the rope is right above ${fname()}.${fAmp?' The platform is moving!':''}`);
+  }
+  function over(){const rec=setBest('rope',saved);tada();modal(head('Fire'),rec?'New hero record!':'Great job, hero!',`${player} saved ${fname()} ${saved} ${saved===1?'time':'times'} with the rope.`,[{t:'Play again',f:start},{t:'Home',f:goHome}])}
+  function start(){friend=player==='Ella'?'Spencer':'Carlos';level=0;hearts=3;saved=0;clock=Math.random()*3;scene();hud();nextLevel();running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  $('#oDrop').addEventListener('pointerdown',e=>{e.preventDefault();dropRope()});
+  svg.addEventListener('pointerdown',dropRope);
+  addEventListener('keydown',e=>{if(current==='rope'&&e.code==='Space'){e.preventDefault();if(!e.repeat)dropRope()}});
+  games.rope={start,stop};
+}
+
+/* ---------- 12. Who's Behind the Window? ---------- */
+{
+  const pic=$('#gPic'),fog=$('#gFog'),box=$('#gChoices'),DUR=9000,ROUNDS=8;
+  const room=inner=>`<rect class="nf" width="300" height="300" fill="#fbe8c8"/><rect class="nf" y="230" width="300" height="70" fill="#d9a066"/>${inner}`;
+  const sky=inner=>`<rect class="nf" width="300" height="300" fill="#9ad8ff"/>${cloud(30,40)}${cloud(200,230,.8)}${inner}`;
+  const sunArt='<g stroke="#e6a800" stroke-width="7" stroke-linecap="round"><path d="M150 40v30M150 230v30M40 150h30M230 150h30M72 72l20 20M208 208l20 20M72 228l20-20M208 92l20-20"/></g><circle cx="150" cy="150" r="62" fill="#ffd23f" stroke="#e6a800" stroke-width="5"/>';
+  const SUB={
+    Spencer:{n:'Spencer',pic:()=>room(`<g transform="translate(92 62) scale(1.14)">${spencer()}</g>`),ic:()=>head('Spencer')},
+    Ella:{n:'Ella',pic:()=>room(`<g transform="translate(106 118) scale(1.12)">${ella()}</g>`),ic:()=>head('Ella')},
+    Carlos:{n:'Carlos',pic:()=>room(`<g transform="translate(92 62) scale(1.14)">${carlos()}</g>`),ic:()=>head('Carlos')},
+    Fire:{n:'Firefighter',pic:()=>room(`<g transform="translate(92 62) scale(1.14)">${firefighter()}</g>`),ic:()=>head('Fire')},
+    Pigeon:{n:'Pigeon',pic:()=>sky(`<svg x="30" y="60" width="240" height="200" viewBox="0 0 60 50">${pigeon}</svg>`),ic:()=>`<svg viewBox="-4 -10 68 70">${pigeon}</svg>`},
+    Sun:{n:'The sun',pic:()=>sky(sunArt),ic:()=>`<svg viewBox="30 30 240 240">${sunArt}</svg>`},
+  };
+  const keys=Object.keys(SUB);
+  let order,round,score,t0,raf,answered,cur,timer;
+  const upd=()=>{$('#gRound').textContent=`Round ${Math.min(round+1,ROUNDS)} of ${ROUNDS}`;$('#gScore').textContent=score+(score===1?' point':' points')};
+  function loop(now){const p=Math.min(1,(now-t0)/DUR);pic.style.filter=`blur(${((1-p)*22).toFixed(1)}px)`;fog.style.opacity=((1-p)*.8).toFixed(2);if(p<1&&!answered)raf=requestAnimationFrame(loop)}
+  function next(){
+    if(round>=ROUNDS)return end();
+    cur=order[round];answered=false;pic.innerHTML=SUB[cur].pic();upd();
+    const opts=shuffle([cur,...shuffle(keys.filter(k=>k!==cur)).slice(0,3)]);
+    box.innerHTML=opts.map(k=>`<button data-k="${k}">${SUB[k].ic()}<span>${SUB[k].n}</span></button>`).join('');
+    t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  box.onclick=e=>{
+    const b=e.target.closest('button');if(!b||answered||b.disabled)return;
+    if(b.dataset.k===cur){answered=true;const p=Math.min(1,(performance.now()-t0)/DUR),pts=Math.max(1,Math.ceil(10*(1-p)));score+=pts;
+      pic.style.filter='none';fog.style.opacity=0;b.classList.add('yes');beep(880,.15,'triangle');toast(`It's ${SUB[cur].n}! +${pts}`);round++;upd();timer=setTimeout(next,1400)}
+    else{b.disabled=true;beep(180,.15,'square')}
+  };
+  function end(){tada();const rec=setBest('guess',score);modal(head(player),rec?'New high score!':'Great guessing!',`${player} scored ${score} points out of ${ROUNDS*10}.`,[{t:'Play again',f:start},{t:'Home',f:goHome}])}
+  function start(){order=[];for(let i=0;i<ROUNDS;i++){let k;do{k=keys[rnd(keys.length)]}while(k===order[i-1]);order.push(k)}round=0;score=0;clearTimeout(timer);next()}
+  function stop(){cancelAnimationFrame(raf);clearTimeout(timer)}
+  games.guess={start,stop};
+}
+
+/* ---------- 13. Dress Up Spencer ---------- */
+{
+  const DEF={hat:'cap',glasses:'none',beard:'full',shirt:'#e0606f',extra:'none'};
+  let st={...DEF,...LS.get('dress',{})};
+  const starAt=(cx,cy)=>{let d='';for(let i=0;i<10;i++){const r=i%2?2.6:6.2,a=Math.PI/5*i-Math.PI/2;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d+'Z'};
+  const HAIR='<g class="art" fill="#8a6a4d"><circle cx="34" cy="35" r="9"/><circle cx="50" cy="30" r="10"/><circle cx="66" cy="35" r="9"/></g>';
+  const HATS={cap:['MTB cap',''],fire:['Fire helmet',''],cowboy:['Cowboy hat','<g class="art"><path d="M33 34q0-20 17-20t17 20z" fill="#8a5a2b"/><path d="M33 29h34v5H33z" fill="#4a2e14"/><ellipse cx="50" cy="36" rx="34" ry="6" fill="#8a5a2b"/></g>'],party:['Party hat','<g class="art"><path d="M37 37L50 0L63 37z" fill="#ff6fae"/><path class="nf" d="M42 26l13-6M45 16l8-4" stroke="#ffd23f" stroke-width="3"/><circle cx="50" cy="0" r="4.5" fill="#ffd23f"/></g>'],crown:['Crown','<g class="art"><path d="M31 37l1-19 9 8 9-13 9 13 9-8 1 19z" fill="#ffd23f"/><circle cx="50" cy="29" r="2.6" fill="#e0306f"/><circle cx="39" cy="32" r="2" fill="#28b6f0"/><circle cx="61" cy="32" r="2" fill="#6cc46a"/></g>'],none:['No hat','']};
+  const GLASSES={none:['None',''],round:['Round','<g class="art"><circle cx="43" cy="48" r="5.6" fill="rgba(255,255,255,.3)"/><circle cx="57" cy="48" r="5.6" fill="rgba(255,255,255,.3)"/><path d="M48.6 48h2.8M37.4 47l-6-2M62.6 47l6-2" fill="none"/></g>'],sun:['Sunglasses','<g class="art"><rect x="35" y="44" width="13" height="9" rx="3" fill="#222"/><rect x="52" y="44" width="13" height="9" rx="3" fill="#222"/><path d="M48 47h4M35 46l-4-1M65 46l4-1" fill="none"/><path class="nf" d="M38 46.5l3-1M55 46.5l3-1" stroke="#fff" stroke-width="1.2"/></g>'],star:['Star glasses',`<g class="art"><path d="${starAt(43,48)}" fill="#ff6fae"/><path d="${starAt(57,48)}" fill="#ff6fae"/><path d="M49 48h2" fill="none"/></g>`]};
+  const BEARDS={full:'Full beard',long:'Long beard',short:'Short beard',stache:'Just a mustache'};
+  const SHIRTS=['#e0606f','#28b6f0','#6cc46a','#ffd23f','#8e5bd6','#ff8a3d','#262b38','#ffffff'];
+  const EXTRAS={none:['Nothing',''],squeegee:['Squeegee',''],cape:['Hero cape',''],balloon:['Balloon','<g class="art"><path d="M100 54q4-30 13-52" fill="none" stroke-width="1"/><ellipse cx="114" cy="-13" rx="13" ry="16" fill="#ff6fae"/><path d="M111 3l3 4 3-4z" fill="#ff6fae"/><path class="nf" d="M108 -20q2-5 6-6" stroke="#fff" stroke-width="2" fill="none"/></g>'],bucket:['Bucket','<g class="art"><path d="M80 178h30l-4 26H84z" fill="#28b6f0"/><path d="M82 180q13-20 26 0" fill="none"/></g>']};
+  const CAPE='<g class="art"><path d="M28 82L10 180h80L72 82z" fill="#d8343f"/></g>';
+  function draw(){
+    const capOn=st.hat==='cap'||st.hat==='fire',fire=st.hat==='fire';
+    $('#dzPic').innerHTML=`<svg viewBox="-34 -38 168 250" role="img" aria-label="Spencer dressed up">${st.extra==='cape'?CAPE:''}${spencer({capOn,cap:fire?'#d8343f':'#262b38',logo:fire?'#ffd23f':'#28b6f0',capText:fire?'FIRE':'MTB',beardStyle:st.beard,shirt:st.shirt,squeegee:st.extra==='squeegee'})}${capOn?'':HAIR}${HATS[st.hat][1]}${GLASSES[st.glasses][1]}${EXTRAS[st.extra][1]}</svg>`;
+    const row=(k,obj)=>Object.entries(obj).map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${Array.isArray(l)?l[0]:l}</button>`).join('');
+    $('#dzOpts').innerHTML=`<div class="opt"><h3>Hat</h3><div class="row">${row('hat',HATS)}</div><h3>Glasses</h3><div class="row">${row('glasses',GLASSES)}</div><h3>Beard</h3><div class="row">${row('beard',BEARDS)}</div><h3>Shirt</h3><div class="row">${SHIRTS.map(c=>`<button class="swc" data-k="shirt" data-v="${c}" style="background:${c}" aria-label="Shirt color" aria-pressed="${st.shirt===c}"></button>`).join('')}</div><h3>Extra</h3><div class="row">${row('extra',EXTRAS)}</div></div>`;
+  }
+  const save=()=>{LS.set('dress',st);draw()};
+  $('#dzOpts').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;beep(520+rnd(400),.06);save()};
+  const pick=o=>{const k=Object.keys(o);return k[rnd(k.length)]};
+  $('#dzMagic').onclick=()=>{st={hat:pick(HATS),glasses:pick(GLASSES),beard:pick(BEARDS),shirt:SHIRTS[rnd(SHIRTS.length)],extra:pick(EXTRAS)};tada();save()};
+  $('#dzReset').onclick=()=>{st={...DEF};save()};
+  games.dress={start:draw};
+}
+
+/* ---------- 14. Sound Board ---------- */
+{
+  const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+  function tone(type,f0,f1,dur,vol=.15,delay=0){try{const a=A(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+  function noise(dur,freq,vol=.3,delay=0){try{const a=A(),t=a.currentTime+delay,n=a.createBufferSource(),buf=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f);f.connect(g);g.connect(a.destination);n.start(t)}catch(e){}}
+  const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.pitch=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Talking is not available on this device')}};
+  const I=(vb,inner)=>`<svg viewBox="${vb}" class="art">${inner}</svg>`;
+  const S=[
+    {t:'Squeegee squeak',c:'#1f9fd8',i:I('0 0 60 60','<path d="M42 56L30 20" stroke-width="4" fill="none"/><rect x="12" y="12" width="36" height="9" rx="3" fill="#ffd23f" transform="rotate(-18 30 16)"/>'),f:()=>{tone('sine',1700,2600,.18,.12);tone('sine',2400,1500,.22,.12,.18)}},
+    {t:'Pigeon coo',c:'#7d8798',i:`<svg viewBox="-4 -10 68 70">${pigeon}</svg>`,f:()=>{tone('triangle',330,280,.35,.22);tone('triangle',300,250,.5,.22,.4)}},
+    {t:'Fire truck siren',c:'#d8343f',i:I('0 0 60 60','<rect x="8" y="30" width="44" height="18" rx="4" fill="#d8343f"/><path d="M20 30q0-14 10-14t10 14z" fill="#4fc3ff"/><circle cx="18" cy="50" r="5" fill="#333"/><circle cx="42" cy="50" r="5" fill="#333"/>'),f:()=>{for(let k=0;k<6;k++)tone('sawtooth',k%2?960:720,k%2?720:960,.4,.05,k*.4)}},
+    {t:'Truck horn',c:'#e2702a',i:I('0 0 60 60','<path d="M10 24h16l18-10v32L26 36H10z" fill="#ff8a3d"/><path d="M50 22q6 8 0 16" fill="none" stroke-width="3"/>'),f:()=>{tone('sawtooth',220,0,.7,.07);tone('sawtooth',277,0,.7,.07)}},
+    {t:'Splash!',c:'#2b8fd6',i:I('0 0 60 60','<path d="M30 8q14 18 14 26a14 14 0 0 1-28 0q0-8 14-26z" fill="#3aa8f0"/>'),f:()=>{noise(.7,900,.5);noise(.3,2500,.25,.05)}},
+    {t:'Bubble pop',c:'#e2679a',i:I('0 0 60 60','<circle cx="24" cy="34" r="14" fill="#e6f6ff"/><circle cx="44" cy="20" r="9" fill="#e6f6ff"/>'),f:()=>{tone('sine',900,120,.09,.25);tone('sine',1200,160,.08,.2,.15)}},
+    {t:'Ding!',c:'#c99a00',i:I('0 0 60 60','<path d="M30 10q14 0 14 18v10l6 6H10l6-6V28q0-18 14-18z" fill="#ffd23f"/><circle cx="30" cy="50" r="4" fill="#ffd23f"/>'),f:()=>{tone('sine',1320,0,1.2,.18);tone('sine',2640,0,.8,.06)}},
+    {t:'Ta-da!',c:'#3f9e4a',i:I('0 0 60 60','<path d="M30 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L7 23l16-2z" fill="#ffd23f"/>'),f:tada},
+    {t:'Drum roll',c:'#7a4cc4',i:I('0 0 60 60','<ellipse cx="30" cy="24" rx="20" ry="7" fill="#fff"/><path d="M10 24v18q20 12 40 0V24q-20 12-40 0z" fill="#8e5bd6"/><path d="M14 6l12 16M46 6L34 22" stroke-width="3" fill="none"/>'),f:()=>{for(let k=0;k<18;k++)noise(.06,300,.35,k*.06);noise(.45,180,.6,1.1)}},
+    {t:'Boing!',c:'#d84f8e',i:I('0 0 60 60','<path d="M18 50h24M20 44l20-6-20-6 20-6-20-6 20-6" fill="none" stroke-width="3"/><circle cx="30" cy="8" r="5" fill="#ff6fae"/>'),f:()=>{tone('sine',150,600,.25,.2);tone('sine',600,200,.3,.15,.25)}},
+    {t:'Ella says "Hi Dad!"',c:'#3d8fd6',i:head('Ella'),f:()=>say('Hi Dad!')},
+    {t:'Spencer says "Hi Ella!"',c:'#c94f5f',i:head('Spencer'),f:()=>say('Hi Ella!')},
+    {t:'"Squeaky clean!"',c:'#1f9fd8',i:I('0 0 60 60','<path d="M30 6l4 18 18 6-18 6-4 18-4-18-18-6 18-6z" fill="#ffd23f"/>'),f:()=>say('Squeaky clean!')},
+    {t:'"MTB Services!"',c:'#262b38',i:I('0 0 60 60','<text x="30" y="37" text-anchor="middle" font-size="18" font-weight="700" font-family="Fredoka,sans-serif" fill="#28b6f0">MTB</text>'),f:()=>say('M T B Services!')},
+  ];
+  const grid=$('#sbGrid');
+  grid.innerHTML=S.map((s,i)=>`<button class="snd" data-i="${i}" style="background:${s.c}">${s.i}<span>${s.t}</span></button>`).join('');
+  grid.onclick=e=>{const b=e.target.closest('.snd');if(!b)return;S[+b.dataset.i].f();b.classList.remove('play');void b.offsetWidth;b.classList.add('play')};
+  games.sounds={start(){}};
 }
 
 addEventListener('hashchange',route);
